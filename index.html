@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f1e7">
-<title>Notre année 2027</title>
+<title>Joyeux Noël mon ❤️ </title>
 <style>
 :root{--bg:#f7f1e7;--paper:#fffdf8;--ink:#403a34;--muted:#82776b;--gold:#b18b55;--line:#e7dac6;--soft:#f2e8d9;--green:#647b68}
 *{box-sizing:border-box}
@@ -50,10 +50,10 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <body>
 <div class="wrap">
   <header class="hero">
-    <div class="eyebrow">Une année à vivre ensemble</div>
-    <h1>Notre Bucket List 2027</h1>
+    <div class="eyebrow">Une année à vivre ensemble ou avec des amis</div>
+    <h1>Ta Bucket List 2027</h1>
     <div class="subtitle">10 envies à choisir. 10 souvenirs à créer.</div>
-    <p class="intro">Cette année, on se crée des moments rien qu'à nous. Choisis jusqu'à 10 expériences parmi les idées ci-dessous. On décidera ensuite ensemble quand les réaliser. ♡</p>
+    <p class="intro">Cette année, on se crée des moments rien qu'à nous ou avec des amis. Choisis jusqu'à 10 expériences parmi les idées ci-dessous. On décidera ensuite ensemble quand les réaliser. ♡</p>
   </header>
 
   <div class="progressbox" aria-live="polite">
@@ -70,32 +70,32 @@ button:disabled{opacity:.45;cursor:not-allowed}
     <section class="category"><h2✦>✦ Gourmandise & découvertes</h2><div class="grid" id="cat3"></div></section>
     <section class="category"><h2>✧ Culture, fun & idées folles</h2><div class="grid" id="cat4"></div></section>
     <div class="actions">
-      <button id="validate" disabled>Valider nos 10 choix ♡</button>
+      <button id="validate" disabled>Valider tes 10 choix ♡</button>
       <button class="secondary" id="clear">Tout décocher</button>
     </div>
   </main>
 
   <section id="reveal" class="panel hidden">
-    <div class="eyebrow">Notre programme 2027</div>
-    <h2>Nos 10 aventures sont choisies !</h2>
-    <p class="intro" style="margin:8px 0 0;text-align:left">Voici les expériences que nous avons sélectionnées. Cochez chacune lorsqu'elle est réalisée, et gardez une trace de vos souvenirs.</p>
+    <div class="eyebrow">Ton programme 2027</div>
+    <h2>Tes 10 aventures sont choisies !</h2>
+    <p class="intro" style="margin:8px 0 0;text-align:left">Voici les expériences que tu as sélectionnées. Coche chacune lorsqu'elle est réalisée, et garde une trace de tes souvenirs.</p>
     <ul class="selected" id="selectedList"></ul>
     <div class="progressbox"><div class="count"><span id="doneCount">0</span> / 10 réalisées</div><div class="progress"><div class="bar" id="doneBar"></div></div></div>
     <div class="actions">
-      <button class="secondary" id="edit">Modifier notre sélection</button>
-      <button class="secondary" onclick="window.print()">Imprimer notre liste</button>
+      <button class="secondary" id="edit">Modifie ta sélection</button>
+      <button class="secondary" onclick="window.print()">Imprime ta liste</button>
     </div>
   </section>
-  <p class="foot">« 12 mois, 2 amoureux, et plein de souvenirs à inventer. »</p>
-  <p class="small">Notre année 2027 · À compléter ensemble</p>
+  <p class="foot">« 12 mois, 2 amoureux (ou plus), et plein de souvenirs à inventer. »</p>
+  <p class="small">Ton année 2027 · Je t'aime, moi + </p>
 </div>
 <script>
 const groups = [
 ["Partir un week-end dans une ville européenne inconnue à Maxime","Dormir dans un hébergement insolite","S'offrir une escapade à la montagne","Découvrir un endroit suisse encore inconnu","Partir sur un coup de tête, sans tout planifier","Dormir sous tente","Prendre un train panoramique pour une belle excursion","Organiser une mini-aventure avec une nuit à l'extérieur"],
 ["S'offrir une journée entière rien que pour nous","Faire un dîner aux chandelles, à la maison ou ailleurs","Passer une nuit dans un hôtel avec spa","Organiser un pique-nique au coucher du soleil","Faire une sortie sans téléphone","Recréer notre premier rendez-vous","Réserver un massage en duo","Se préparer une surprise chacun notre tour"],
-["Faire un vol en parapente","Tenter un vol en montgolfière","Tester une activité qui nous fait sortir de notre zone de confort","Faire une randonnée vers un lieu spectaculaire","Essayer une activité nautique","Vivre une expérience totalement nouvelle","Faire une sortie nocturne sous les étoiles","Se lancer un défi sportif à deux"],
+["Faire un vol en parapente","Tenter un vol en montgolfière","Tester une activité qui nous fait sortir de notre zone de confort","Faire une randonnée/vélo vers un lieu spectaculaire","Essayer une activité nautique","Vivre une expérience totalement nouvelle","Faire une sortie sur circuit automobile","Se lancer un défi sportif à deux"],
 ["Découvrir un restaurant gastronomique","Faire une dégustation de vins","Suivre un cours de cuisine à deux","Tester un restaurant insolite","Partir à la découverte d'une spécialité locale","Organiser une soirée dégustation à la maison","Visiter un marché gourmand ou un producteur","Prendre un brunch dans un endroit qu'on ne connaît pas"],
-["Aller voir un concert ou un spectacle","Faire une activité créative ou un atelier ensemble (sac à main😉)","Passer une journée à décider de tout au dernier moment","Faire une sortie surprise organisée par l'autre","Visiter un musée ou une exposition originale","Créer une nouvelle tradition de couple","Faire une activité choisie au hasard","Ajouter notre propre idée : __________________"]
+["Aller voir un concert ou un spectacle","Faire une activité créative ou un atelier ensemble (Sac à main/Table/Autres😉)","Trouver une activitée lucrative à faire dans le hangar","Faire une sortie surprise organisée par l'autre","Visiter un musée ou une exposition originale","Créer une nouvelle tradition de couple","Faire une activité choisie au hasard","Ajouter notre propre idée : __________________"]
 ];
 let chosen = new Set(), completed = new Set(), locked = false;
 const all = groups.flat();
