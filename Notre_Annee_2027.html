@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f1e7">
+<title>Notre année 2027</title>
+<style>
+:root{--bg:#f7f1e7;--paper:#fffdf8;--ink:#403a34;--muted:#82776b;--gold:#b18b55;--line:#e7dac6;--soft:#f2e8d9;--green:#647b68}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.wrap{max-width:850px;margin:auto;padding:28px 18px 50px}
+.hero{text-align:center;padding:30px 18px 24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#fffdf8,#f5ecdf);box-shadow:0 8px 30px #6b543018}
+.eyebrow{font:600 11px/1.4 Arial,sans-serif;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(32px,7vw,54px);font-weight:400;letter-spacing:.02em;margin:12px 0 8px}
+.subtitle{font-style:italic;color:var(--muted);font-size:17px}
+.intro{max-width:570px;margin:18px auto 0;font:14px/1.6 Arial,sans-serif;color:#655d54}
+.progressbox{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 17px;margin:20px 0}
+.progress{height:7px;background:var(--soft);border-radius:10px;overflow:hidden;flex:1}
+.bar{height:100%;width:0;background:var(--gold);transition:width .2s}
+.count{font:700 13px Arial,sans-serif;white-space:nowrap}
+.notice{font:13px/1.5 Arial,sans-serif;color:var(--muted);text-align:center;margin:10px 0 22px}
+.category{margin:22px 0}
+h2{font-size:18px;font-weight:400;letter-spacing:.08em;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:9px;margin:0 0 11px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+label.item{display:flex;align-items:flex-start;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 12px;min-height:56px;font:14px/1.4 Arial,sans-serif;cursor:pointer;transition:.15s}
+label.item:hover{border-color:var(--gold);transform:translateY(-1px)}
+input[type=checkbox]{appearance:none;flex:0 0 18px;width:18px;height:18px;border:1.4px solid #bca98f;border-radius:5px;margin:0;position:relative;background:#fff}
+input[type=checkbox]:checked{background:var(--gold);border-color:var(--gold)}
+input[type=checkbox]:checked:after{content:"✓";position:absolute;color:white;font:bold 13px Arial;left:3px;top:0}
+.item:has(input:checked){background:#f6efe4;border-color:#c9ad82}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px 0}
+button{border:1px solid var(--gold);border-radius:30px;padding:13px 20px;background:var(--gold);color:white;font:600 13px Arial,sans-serif;letter-spacing:.03em;cursor:pointer}
+button.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;margin:22px 0}
+.panel h2{border:0;margin-bottom:6px}
+.hidden{display:none!important}
+.selected{list-style:none;padding:0;margin:14px 0}
+.selected li{padding:11px 0;border-bottom:1px solid var(--line);font:14px/1.4 Arial,sans-serif;display:flex;gap:10px;align-items:center}
+.selected li:last-child{border:0}
+.done{margin-left:auto;white-space:nowrap;font-size:12px;color:var(--green)}
+.done input{appearance:auto;width:auto;height:auto}
+.foot{text-align:center;color:var(--muted);font-style:italic;font-size:15px;margin:28px 0 0}
+.small{font:12px/1.5 Arial,sans-serif;color:var(--muted);text-align:center}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.wrap{padding:16px 13px 35px}.hero{padding:25px 14px}.progressbox{gap:9px}}
+@media print{body{background:white}.wrap{max-width:none;padding:0}.actions,.notice{display:none}.hero,.panel,label.item{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Une année à vivre ensemble</div>
+    <h1>Notre Bucket List 2027</h1>
+    <div class="subtitle">10 envies à choisir. 10 souvenirs à créer.</div>
+    <p class="intro">Cette année, on se crée des moments rien qu'à nous. Choisis jusqu'à 10 expériences parmi les idées ci-dessous. On décidera ensuite ensemble quand les réaliser. ♡</p>
+  </header>
+
+  <div class="progressbox" aria-live="polite">
+    <div class="count"><span id="count">0</span> / 10 choisies</div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="count" id="left">10 restantes</div>
+  </div>
+  <p class="notice" id="notice">Tu peux changer tes choix librement avant de valider ta sélection.</p>
+
+  <main id="chooser">
+    <section class="category"><h2>✧ Escapades & voyages</h2><div class="grid" id="cat0"></div></section>
+    <section class="category"><h2>♡ Amour & moments à deux</h2><div class="grid" id="cat1"></div></section>
+    <section class="category"><h2>⌁ Aventure & sensations</h2><div class="grid" id="cat2"></div></section>
+    <section class="category"><h2✦>✦ Gourmandise & découvertes</h2><div class="grid" id="cat3"></div></section>
+    <section class="category"><h2>✧ Culture, fun & idées folles</h2><div class="grid" id="cat4"></div></section>
+    <div class="actions">
+      <button id="validate" disabled>Valider nos 10 choix ♡</button>
+      <button class="secondary" id="clear">Tout décocher</button>
+    </div>
+  </main>
+
+  <section id="reveal" class="panel hidden">
+    <div class="eyebrow">Notre programme 2027</div>
+    <h2>Nos 10 aventures sont choisies !</h2>
+    <p class="intro" style="margin:8px 0 0;text-align:left">Voici les expériences que nous avons sélectionnées. Cochez chacune lorsqu'elle est réalisée, et gardez une trace de vos souvenirs.</p>
+    <ul class="selected" id="selectedList"></ul>
+    <div class="progressbox"><div class="count"><span id="doneCount">0</span> / 10 réalisées</div><div class="progress"><div class="bar" id="doneBar"></div></div></div>
+    <div class="actions">
+      <button class="secondary" id="edit">Modifier notre sélection</button>
+      <button class="secondary" onclick="window.print()">Imprimer notre liste</button>
+    </div>
+  </section>
+  <p class="foot">« 12 mois, 2 amoureux, et plein de souvenirs à inventer. »</p>
+  <p class="small">Notre année 2027 · À compléter ensemble</p>
+</div>
+<script>
+const groups = [
+["Partir un week-end dans une ville européenne","Dormir dans un hébergement insolite","S'offrir une escapade à la montagne","Découvrir un endroit suisse encore inconnu","Partir sur un coup de tête, sans tout planifier","Faire une journée découverte dans une autre région","Prendre un train panoramique pour une belle excursion","Organiser une mini-aventure avec une nuit à l'extérieur"],
+["S'offrir une journée entière rien que pour nous","Faire un dîner aux chandelles, à la maison ou ailleurs","Passer une nuit dans un hôtel avec spa","Organiser un pique-nique au coucher du soleil","Faire une sortie sans téléphone","Recréer notre premier rendez-vous","Réserver un massage en duo","Se préparer une surprise chacun notre tour"],
+["Faire un vol en parapente","Tenter un vol en montgolfière","Tester une activité qui nous fait sortir de notre zone de confort","Faire une randonnée vers un lieu spectaculaire","Essayer une activité nautique","Vivre une expérience totalement nouvelle","Faire une sortie nocturne sous les étoiles","Se lancer un défi sportif à deux"],
+["Découvrir un restaurant gastronomique","Faire une dégustation de vins","Suivre un cours de cuisine à deux","Tester un restaurant insolite","Partir à la découverte d'une spécialité locale","Organiser une soirée dégustation à la maison","Visiter un marché gourmand ou un producteur","Prendre un brunch dans un endroit qu'on ne connaît pas"],
+["Aller voir un concert ou un spectacle","Faire une activité créative ou un atelier ensemble","Passer une journée à décider de tout au dernier moment","Faire une sortie surprise organisée par l'autre","Visiter un musée ou une exposition originale","Créer notre propre tradition de couple","Faire une activité choisie au hasard","Ajouter notre propre idée : __________________"]
+];
+let chosen = new Set(), completed = new Set(), locked = false;
+const all = groups.flat();
+groups.forEach((items,g)=>{
+ const el=document.getElementById("cat"+g);
+ items.forEach((name,i)=>{
+  const idx=groups.slice(0,g).reduce((a,x)=>a+x.length,0)+i;
+  const label=document.createElement("label"); label.className="item";
+  const cb=document.createElement("input"); cb.type="checkbox"; cb.value=idx;
+  cb.addEventListener("change",()=>{if(cb.checked){if(chosen.size>=10){cb.checked=false;return;}chosen.add(idx)}else chosen.delete(idx);update()});
+  const span=document.createElement("span");span.textContent=name;
+  label.append(cb,span);el.append(label);
+ });
+});
+function update(){
+ document.getElementById("count").textContent=chosen.size;
+ document.getElementById("left").textContent=(10-chosen.size)+" restantes";
+ document.getElementById("bar").style.width=(chosen.size*10)+"%";
+ document.getElementById("validate").disabled=chosen.size!==10;
+}
+document.getElementById("clear").onclick=()=>{chosen.clear();document.querySelectorAll('#chooser input').forEach(x=>x.checked=false);update()};
+document.getElementById("validate").onclick=()=>{
+ if(chosen.size!==10)return;
+ locked=true;document.getElementById("chooser").classList.add("hidden");
+ document.getElementById("reveal").classList.remove("hidden");
+ renderSelected();window.scrollTo({top:0,behavior:"smooth"});
+};
+function renderSelected(){
+ const ul=document.getElementById("selectedList");ul.innerHTML="";
+ [...chosen].sort((a,b)=>a-b).forEach(idx=>{
+  const li=document.createElement("li");
+  const text=document.createElement("span");text.textContent=all[idx];
+  const label=document.createElement("label");label.className="done";
+  const cb=document.createElement("input");cb.type="checkbox";cb.checked=completed.has(idx);
+  cb.addEventListener("change",()=>{cb.checked?completed.add(idx):completed.delete(idx);updateDone()});
+  label.append(cb,document.createTextNode(" Réalisée"));
+  li.append(text,label);ul.append(li);
+ });
+ updateDone();
+}
+function updateDone(){document.getElementById("doneCount").textContent=completed.size;document.getElementById("doneBar").style.width=(completed.size*10)+"%"}
+document.getElementById("edit").onclick=()=>{
+ document.getElementById("reveal").classList.add("hidden");document.getElementById("chooser").classList.remove("hidden");
+ document.querySelectorAll('#chooser input').forEach(cb=>cb.checked=chosen.has(Number(cb.value)));
+ update();window.scrollTo({top:0,behavior:"smooth"});
+};
+</script>
+</body>
+</html>
